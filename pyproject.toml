@@ -1,0 +1,12 @@
+[project]
+name = "sudotrash"
+version = "0.1.0"
+description = "Tray bin with drag-and-drop queue and sudo delete actions"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "PySide6>=6.8.0",
+]
+
+[project.scripts]
+sudotrash = "app:main"

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SudoTrash
+Comment=Tray bin with drag and drop queue
+Exec=run.sh
+Icon=icon.svg
+Terminal=false
+Categories=System;Utility;FileTools;
+StartupNotify=false
