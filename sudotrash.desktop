@@ -7,3 +7,4 @@ Icon=icon.svg
 Terminal=false
 Categories=System;Utility;FileTools;
 StartupNotify=false
+StartupWMClass=sudotrash

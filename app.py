@@ -36,7 +36,11 @@ APP_ID = "sudotrash"
 INSTANCE_SERVER_NAME = "sudotrash-single-instance"
 BASE_DIR = Path(__file__).resolve().parent
 HOME_DIR = Path.home()
-ICON_PATH = BASE_DIR / "share" / APP_ID / "icon.svg"
+ICON_CANDIDATES = (
+    BASE_DIR / "icon.svg",
+    BASE_DIR / "share" / APP_ID / "icon.svg",
+)
+ICON_PATH = next((path for path in ICON_CANDIDATES if path.exists()), ICON_CANDIDATES[0])
 STATE_DIR = HOME_DIR / ".local" / "state" / APP_ID
 STATE_PATH = STATE_DIR / "state.json"
 QUEUE_BATCH_PATH = STATE_DIR / "queued-paths.txt"
@@ -73,6 +77,7 @@ class QueueDropWindow(QWidget):
     def __init__(self) -> None:
         super().__init__(None, Qt.WindowType.Tool | Qt.WindowType.WindowStaysOnTopHint)
         self.setWindowTitle(APP_NAME)
+        self.setWindowRole(APP_ID)
         self.setAcceptDrops(True)
         self.setMinimumSize(420, 560)
         self.resize(448, 600)
@@ -526,6 +531,7 @@ class SudoTrashApp(QObject):
             "Terminal=false\n"
             "Categories=System;Utility;FileTools;\n"
             "StartupNotify=false\n"
+            f"StartupWMClass={APP_ID}\n"
             "X-GNOME-Autostart-enabled=true\n"
         )
         target.write_text(desktop_text, encoding="utf-8")
@@ -724,6 +730,7 @@ def notify_existing_instance() -> bool:
 def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
+    app.setDesktopFileName(APP_ID)
     app.setWindowIcon(load_app_icon())
     if not QSystemTrayIcon.isSystemTrayAvailable():
         QMessageBox.critical(None, APP_NAME, "System tray is not available.")
