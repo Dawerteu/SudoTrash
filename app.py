@@ -727,10 +727,15 @@ def notify_existing_instance() -> bool:
     return True
 
 
+def apply_desktop_identity(app: QApplication) -> None:
+    if LAUNCHER_PATH.exists():
+        app.setDesktopFileName(APP_ID)
+
+
 def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
-    app.setDesktopFileName(APP_ID)
+    apply_desktop_identity(app)
     app.setWindowIcon(load_app_icon())
     if not QSystemTrayIcon.isSystemTrayAvailable():
         QMessageBox.critical(None, APP_NAME, "System tray is not available.")
